@@ -1,0 +1,285 @@
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito sans';
+    }
+
+body {
+  background: linear-gradient(to bottom, var(--neutral-100), var(--neutral-200));
+  min-height: 100vh;
+}
+
+/* ===== TOPBAR (PUTIH) ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--neutral-300);
+}
+
+.topbar h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.user-info .avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--primary-500);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+  font-weight: 700;
+}
+
+.user-info .details {
+  text-align: right;
+}
+
+.user-info .details p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.user-info .details span {
+  font-size: 0.8rem;
+  color: var(--neutral-400);
+}
+
+/* ===== NAVBAR (BIRU) ===== */
+.navbar {
+  background: var(--primary-800);
+  padding: 0.8rem 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  color: var(--white);
+  font-weight: 500;
+  transition: 0.3s;
+  
+}
+
+.navbar ul li a:hover {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.navbar ul li a.active {
+    text-decoration: none;
+    font-weight: 900;
+}
+
+
+/* ===== MAIN CONTENT ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto 0;
+  padding: 7px 2rem;
+}
+
+.card {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  width: 85%;
+  margin: 0 auto;
+}
+
+/* Upload Area */
+.upload-box {
+  flex: 1.5;
+  border: 2px dashed var(--neutral-300);
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 2rem;
+  color: var(--neutral-500);
+  text-align: center;
+}
+
+.upload-box button {
+  margin-top: 1rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--neutral-300);
+  background: var(--white);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.upload-box button:hover {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+/* Form */
+.form-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-box label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.form-box input,
+.form-box textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--neutral-300);
+  font-size: 0.95rem;
+}
+
+textarea {
+  resize: none;
+  min-height: 200px;
+}
+
+/* Buttons */
+.actions {
+  margin-top: 1.5rem;
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-right: 7rem;
+}
+
+.btn {
+  padding: 0.6rem 1.5rem;
+  margin-bottom: 50px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.3s;
+}
+
+/* Supaya semua SVG dalam tombol ikut gaya */
+.btn svg {
+  width: 16px;       /* atur ukuran */
+  height: 16px;
+  margin-left: 6px;  /* jarak antara teks dan ikon */
+  vertical-align: middle;
+}
+
+
+.btn-reset {
+  border: 1px solid var(--secondary-400);
+  background: var(--white);
+  color: var(--secondary-400);
+}
+
+.btn-reset:hover {
+  background: var(--secondary-200);
+}
+
+.btn-save {
+  background: var(--secondary-400);
+  color: var(--white);
+}
+
+.btn-save:hover {
+  background: var(--secondary-500);
+}
+
+/* ==== Animasi Tambahan ==== */
+
+/* Topbar slide turun */
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.topbar {
+  animation: slideDown 0.6s ease-out forwards;
+}
+
+/* Animasi teks navbar masuk dari bawah */
+@keyframes navTextUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.navbar ul li {
+  opacity: 0;
+  animation: navTextUp 0.6s ease-out forwards;
+}
+
+/* Supaya masuknya berurutan */
+.navbar ul li:nth-child(1) { animation-delay: 0.2s; }
+.navbar ul li:nth-child(2) { animation-delay: 0.4s; }
+.navbar ul li:nth-child(3) { animation-delay: 0.6s; }
+.navbar ul li:nth-child(4) { animation-delay: 0.8s; }
+.navbar ul li:nth-child(5) { animation-delay: 1s; }
+
+
+/* Card fade in + naik */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card{
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Tombol bounce saat hover */
+@keyframes buttonBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.btn:hover {
+  animation: buttonBounce 0.3s ease;
+}

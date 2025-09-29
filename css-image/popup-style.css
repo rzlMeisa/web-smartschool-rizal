@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito Sans';
+}
+
+/* Overlay background dengan blur */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px); /* efek blur */
+  background: rgba(0, 0, 0, 0.3); /* transparansi gelap */
+  display: none; /* default hidden */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+
+/* Container popup */
+.popup-cont {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 20px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  animation: scaleIn 0.3s ease;
+}
+
+/* Judul */
+.popup-cont h2 {
+  color: #0066cc;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+/* Subjudul */
+.popup-cont p {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 27px;
+}
+
+/* Ikon */
+.popup-cont .icon {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+
+
+/* Tombol */
+.popup-cont .buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.popup-cont button {
+  flex: 1;
+  padding: 10px 0;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s ease;
+}
+
+.btn-cancel {
+  border: 2px solid #f16f27;
+  background: #e1a4837e;
+  color: #f16f27;
+}
+
+.btn-cancel:hover {
+  background: #c9541a;
+  color: white;
+}
+
+.btn-confirm {
+  background: #f16f27;
+  color: #fff;
+}
+
+.btn-confirm:hover {
+  background: #c9541a;
+}
+
+/* Animasi muncul */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
